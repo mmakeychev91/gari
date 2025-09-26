@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Храм пророка Илии — село Гари</title>
+  <meta name="description" content="Официальная страница храма святого пророка Илии в селе Гари: история, расписание богослужений, контакты, новости." />
+  <meta name="theme-color" content="#f5efe6" />
+  <style>
+    /* ========== Design Tokens ========== */
+    :root{
+      --bg: #f8f6f2;
+      --paper: #ffffff;
+      --ink: #1d1d1f;
+      --muted:#6b7280;
+      --brand:#8b5e34;
+      --brand-2:#c9a27b;
+      --ring:rgba(139,94,52,.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 18px;
+      --maxw: 1100px;
+
+      /* Fluid type */
+      --fs-base: clamp(15px, 0.9rem + 0.25vw, 18px);
+      --fs-h1: clamp(28px, 2rem + 2vw, 44px);
+      --fs-h2: clamp(22px, 1.25rem + 1.2vw, 32px);
+      --fs-lead: clamp(16px, 1rem + 0.4vw, 20px);
+    }
+
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg: #121212;
+        --paper:#181818;
+        --ink:#e7e7ea;
+        --muted:#a1a1aa;
+        --brand:#d0a67b;
+        --brand-2:#8b5e34;
+        --ring: rgba(208,166,123,.35);
+        --shadow: 0 10px 30px rgba(0,0,0,.5);
+      }
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;padding:0;background:var(--bg);color:var(--ink);
+      font: var(--fs-base)/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,"Noto Sans",sans-serif;
+      -webkit-text-size-adjust:100%;
+      text-rendering:optimizeLegibility;
+    }
+    img{max-width:100%;display:block;height:auto}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    /* ========== Header ========== */
+    header{
+      position:sticky;top:0;z-index:60;background:color-mix(in oklab, var(--bg) 92%, white 8%);
+      backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .brand .logo{
+      width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+      background: radial-gradient(120% 120% at 30% 20%, #fdfaf6 30%, #ecd9c8 100%);
+      box-shadow: inset 0 0 0 1px #e8dccf, 0 2px 8px rgba(0,0,0,.06)
+    }
+    @media (prefers-color-scheme: dark){
+      .brand .logo{background: radial-gradient(120% 120% at 30% 20%, #2a2119 30%, #3a2c21 100%); box-shadow: inset 0 0 0 1px #3d3127}
+    }
+    .brand .logo svg{width:22px;height:22px;opacity:.9}
+    nav ul{display:flex;gap:18px;margin:0;padding:0;list-style:none}
+    nav a{padding:8px 10px;border-radius:10px}
+    nav a:hover{background:color-mix(in oklab, var(--paper) 80%, var(--bg) 20%)}
+    .menu-btn{display:none}
+
+    /* Mobile off-canvas */
+    .offcanvas{
+      position:fixed;inset:0 0 0 auto;width:min(84vw,380px);translate:100% 0;
+      background:var(--paper);box-shadow:-20px 0 60px rgba(0,0,0,.2);transition:translate .25s ease;z-index:70;
+      padding:18px;border-left:1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+    }
+    .offcanvas.open{translate:0 0}
+    .offcanvas a{display:block;margin:8px 0;padding:12px 14px;border-radius:12px;background:color-mix(in oklab, var(--paper) 86%, var(--bg) 14%);text-decoration:none}
+    .offcanvas .close{display:inline-flex;margin-bottom:6px}
+
+    /* ========== Hero ========== */
+    .hero{
+      position:relative;isolation:isolate;padding:clamp(40px, 6vw, 80px) 0 clamp(28px, 4vw, 56px);
+      background:
+        radial-gradient(1200px 400px at 50% -200px, #eadbcc 0%, rgba(234,219,204,0) 60%),
+        linear-gradient(180deg, color-mix(in oklab, var(--paper) 100%, white 0%) 0%, color-mix(in oklab, var(--bg) 100%, white 0%) 100%)
+    }
+    .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(16px,3vw,28px);align-items:center}
+    .card{
+      background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);
+      padding:clamp(18px,3vw,28px);border:1px solid color-mix(in oklab, var(--ink) 8%, transparent)
+    }
+    h1{font-size:var(--fs-h1);line-height:1.15;margin:0 0 10px}
+    .subtitle{color:var(--muted);margin:0 0 12px}
+    .lead{font-size:var(--fs-lead);color:color-mix(in oklab, var(--ink) 75%, var(--muted) 25%)}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:12px 16px;border-radius:14px;border:1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+      background:var(--paper);font-weight:600;cursor:pointer;transition:.2s
+    }
+    .btn.primary{background:linear-gradient(180deg,#caa883,#b88c61);color:#fff;border-color:transparent}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+
+    /* ========== Sections ========== */
+    section{padding:clamp(40px, 6vw, 64px) 0}
+    section .section-title{font-size:var(--fs-h2);margin:0 0 14px;display:flex;align-items:center;gap:12px}
+    .knot{
+      width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+      background: #f3e9de;border:1px solid #e6d6c4
+    }
+    @media (prefers-color-scheme: dark){ .knot{background:#2b221a;border-color:#3a2d22} }
+
+    .grid{display:grid;gap:clamp(12px, 2.4vw, 20px)}
+    .grid.cols-2{grid-template-columns:1fr 1fr}
+    .paper{background:var(--paper);border:1px solid color-mix(in oklab, var(--ink) 8%, transparent);border-radius:var(--radius);padding:clamp(16px,2.4vw,22px);box-shadow:var(--shadow)}
+    .badge{font-size:12px;padding:2px 8px;border-radius:999px;background:#f3ede6;border:1px solid #e6d6c4;color:#6b4c2b}
+
+    /* ========== Schedule (table -> cards on <640px) ========== */
+    table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid color-mix(in oklab, var(--ink) 8%, transparent);border-radius:16px;overflow:hidden}
+    th,td{padding:12px 14px;border-bottom:1px solid color-mix(in oklab, var(--ink) 8%, transparent);text-align:left}
+    th{background:color-mix(in oklab, var(--paper) 86%, var(--bg) 14%);font-weight:700}
+    tbody tr:last-child td{border-bottom:none}
+
+    @media (max-width: 640px){
+      table, thead, tbody, th, td, tr{display:block}
+      thead{position:absolute;left:-9999px;top:-9999px}
+      tbody{display:grid;gap:12px;padding:4px}
+      tr{border:1px solid color-mix(in oklab, var(--ink) 8%, transparent);border-radius:14px;background:var(--paper);padding:10px}
+      td{border:none;padding:6px 10px}
+      td::before{content:attr(data-th) " — "; font-weight:600;color:var(--muted)}
+    }
+
+    /* ========== Gallery ========== */
+    .gallery{
+      --min: 160px;
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--min),1fr));gap:10px
+    }
+    .ph{
+      aspect-ratio: 4/3; border-radius:14px;background:linear-gradient(180deg,#f1ece5,#e6dbcf);
+      display:grid;place-items:center;border:1px dashed #d9c7b3;color:#816344;font-weight:600
+    }
+
+    /* ========== Contacts / Map ========== */
+    .contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(12px,2.4vw,20px)}
+    .map{
+      height:clamp(220px, 30vw, 320px);border-radius:var(--radius);
+      background:conic-gradient(from 180deg at 50% 50%, #eaddcf, #f6efe6);
+      display:grid;place-items:center;border:1px solid #eaded1;position:relative;overflow:hidden
+    }
+    .pin{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);
+      width:28px;height:28px;border-radius:50%;background:#b77936;box-shadow:0 8px 16px rgba(0,0,0,.2)
+    }
+    .pin::after{
+      content:"";position:absolute;top:26px;left:50%;transform:translateX(-50%);
+      width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.15);filter:blur(2px)
+    }
+
+    /* ========== Footer ========== */
+    footer{padding:24px 0;color:var(--muted);border-top:1px solid color-mix(in oklab, var(--ink) 10%, transparent)}
+    .foot{display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+    .small{font-size:12.5px}
+
+    /* ========== Dialog ========== */
+    dialog{
+      border:none;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.18);padding:0;max-width:560px;width:92%;
+      background:var(--paper);color:var(--ink)
+    }
+    dialog::backdrop{background:rgba(0,0,0,.35)}
+    .modal-head{padding:18px 22px;border-bottom:1px solid color-mix(in oklab, var(--ink) 8%, transparent);font-weight:700;background:color-mix(in oklab, var(--paper) 86%, var(--bg) 14%);border-radius:20px 20px 0 0}
+    .modal-body{padding:20px 22px}
+    .modal-body code{background:color-mix(in oklab, var(--paper) 86%, var(--bg) 14%);border:1px solid color-mix(in oklab, var(--ink) 8%, transparent);padding:2px 6px;border-radius:8px}
+    .modal-actions{display:flex;justify-content:flex-end;padding:16px 22px;border-top:1px solid color-mix(in oklab, var(--ink) 8%, transparent);gap:8px}
+    .btn.ghost{background:var(--paper);border:1px solid color-mix(in oklab, var(--ink) 12%, transparent)}
+
+    /* ========== Responsive Layout ========== */
+    @media (max-width: 980px){
+      .hero .wrap, .grid.cols-2, .contact-grid {grid-template-columns:1fr}
+    }
+    @media (max-width: 720px){
+      nav ul{display:none}
+      .menu-btn{display:inline-flex}
+      .gallery{--min: 140px}
+    }
+    @media (max-width: 420px){
+      .gallery{--min: 120px}
+      .btn{padding:10px 12px}
+    }
+
+    /* Focus rings & reduced motion */
+    :is(a,button,.btn,input,textarea,select):focus-visible{outline:3px solid var(--ring); outline-offset:2px}
+    @media (prefers-reduced-motion: reduce){
+      *{scroll-behavior:auto!important;transition:none!important}
+    }
+
+    /* Print basics */
+    @media print{
+      header, .cta, .gallery, .map, .modal-actions{display:none!important}
+      .card, .paper{box-shadow:none;border:1px solid #ddd}
+      a{color:inherit;text-decoration:underline}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8b5e34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v18M7 7h10M9 11h6" />
+          </svg>
+        </div>
+        <span>Храм пророка Илии — с. Гари</span>
+      </div>
+      <nav aria-label="Основное меню">
+        <ul>
+          <li><a href="#about">О храме</a></li>
+          <li><a href="#history">История</a></li>
+          <li><a href="#schedule">Расписание</a></li>
+          <li><a href="#gallery">Фотографии</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <button class="btn menu-btn" id="menuToggle" aria-expanded="false" aria-controls="offcanvas">Меню</button>
+    </div>
+  </header>
+
+  <!-- Offcanvas mobile menu -->
+  <aside class="offcanvas" id="offcanvas" aria-hidden="true">
+    <button class="btn ghost close" id="offClose">Закрыть</button>
+    <nav aria-label="Мобильное меню">
+      <a href="#about">О храме</a>
+      <a href="#history">История</a>
+      <a href="#schedule">Расписание</a>
+      <a href="#gallery">Фотографии</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </aside>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container wrap">
+      <div class="card">
+        <h1>Храм святого пророка Илии</h1>
+        <p class="subtitle">село Гари • приходская община</p>
+        <p class="lead">Добро пожаловать на страницу храма. Здесь вы найдёте краткую историю, расписание богослужений и контакты для связи с настоятелем. Мир всем, кто входит сюда!</p>
+        <div class="cta">
+          <a class="btn primary" href="#schedule" role="button">Ближайшие службы</a>
+          <button class="btn" id="donateBtn" type="button" aria-haspopup="dialog">Пожертвовать</button>
+          <a class="btn" href="#contacts">Как добраться</a>
+        </div>
+      </div>
+      <div class="card" aria-label="Изображение храма">
+        <svg viewBox="0 0 640 420" role="img" aria-label="Стилилизованное изображение православного храма">
+          <defs>
+            <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#eae3d9"/>
+              <stop offset="1" stop-color="#f7f2ec"/>
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#sky)"/>
+          <g transform="translate(100,50)" fill="#d9c7b3" stroke="#8b5e34" stroke-width="2">
+            <rect x="60" y="120" width="320" height="170" rx="8" fill="#fff8ef"/>
+            <rect x="120" y="80" width="200" height="60" fill="#f3e7da"/>
+            <rect x="190" y="30" width="60" height="60" fill="#eadbcc"/>
+            <path d="M220 5 L250 35 L190 35 Z" fill="#caa883"/>
+            <circle cx="220" cy="5" r="5" fill="#8b5e34"/>
+            <rect x="90" y="160" width="60" height="130" fill="#f8efe5"/>
+            <rect x="290" y="160" width="60" height="130" fill="#f8efe5"/>
+            <rect x="205" y="185" width="50" height="105" fill="#ffffff"/>
+            <rect x="212" y="195" width="36" height="55" fill="#d8c7b2"/>
+            <rect x="40" y="265" width="360" height="25" fill="#d8c7b2"/>
+          </g>
+        </svg>
+        <p class="small" style="margin-top:10px;color:var(--muted)">Замените иллюстрацию на реальное фото, подставив свой файл.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title"><span class="knot" aria-hidden="true">✦</span>О храме</h2>
+      <div class="grid cols-2">
+        <div class="paper">
+          <p class="lead">Храм в честь святого пророка Илии — духовный центр села Гари. Здесь совершаются регулярные богослужения, Таинства и приходские встречи.</p>
+          <ul class="list" style="padding-left:18px;margin:0">
+            <li><strong>Настоятель:</strong> о. ИМЯ ФАМИЛИЯ (замените на актуальное)</li>
+            <li><strong>Приписка:</strong> Епархия / благочиние (уточните)</li>
+            <li><strong>Год основания:</strong> укажите известный год или период</li>
+          </ul>
+        </div>
+        <div class="paper">
+          <h3 style="margin-top:0">Как участвовать в жизни прихода</h3>
+          <p>Вы можете помочь храму молитвой, добровольческим трудом и пожертвованиями. Присоединяйтесь к приходским делам — благоустройство территории, помощь престарелым, воскресная школа.</p>
+          <p><span class="badge" aria-label="Объявление">Объявление</span> Принимаются записки о здравии и упокоении перед Литургией.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History -->
+  <section id="history">
+    <div class="container">
+      <h2 class="section-title"><span class="knot" aria-hidden="true">✺</span>История</h2>
+      <div class="paper">
+        <p>Краткая историческая справка о храме и селе Гари. Расскажите об основании, святынях, реставрациях и почитаемых традициях. Укажите важные даты и имена благотворителей.</p>
+        <ul class="list" style="padding-left:18px;margin:0">
+          <li><strong>Хронология:</strong> 18–19 вв. — строительство; 20 в. — испытания; 21 в. — возрождение прихода.</li>
+          <li><strong>Святыни:</strong> иконы/частицы мощей (укажите, если есть).</li>
+          <li><strong>Праздник:</strong> 2 августа — Ильин день (по нов. стилю).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section id="schedule" aria-labelledby="schedule-title">
+    <div class="container">
+      <h2 class="section-title" id="schedule-title"><span class="knot" aria-hidden="true">✚</span>Расписание богослужений</h2>
+      <div class="paper">
+        <p class="small" style="margin-top:0;color:var(--muted)">Пример — замените на актуальную неделю/месяц.</p>
+        <div style="overflow:auto">
+          <table aria-describedby="schedule-note">
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>День</th>
+                <th>Служба</th>
+                <th>Время</th>
+                <th>Примечание</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody">
+              <!-- JS заполнит -->
+            </tbody>
+          </table>
+        </div>
+        <p id="schedule-note" class="small">Записки принимаются в свечной лавке за 20 минут до начала.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" aria-labelledby="gallery-title">
+    <div class="container">
+      <h2 class="section-title" id="gallery-title"><span class="knot" aria-hidden="true">✿</span>Фотографии</h2>
+      <div class="gallery">
+        <!-- Замените на <img src="images/1.jpg" alt="Описание"> -->
+        <label class="ph">Фото 1</label>
+        <label class="ph">Фото 2</label>
+        <label class="ph">Фото 3</label>
+        <label class="ph">Фото 4</label>
+        <label class="ph">Фото 5</label>
+        <label class="ph">Фото 6</label>
+        <label class="ph">Фото 7</label>
+        <label class="ph">Фото 8</label>
+      </div>
+      <p class="small" style="margin-top:10px;color:var(--muted)">Подставьте свои файлы и корректные подписи для доступности (alt).</p>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts">
+    <div class="container">
+      <h2 class="section-title"><span class="knot" aria-hidden="true">⌘</span>Контакты и как добраться</h2>
+      <div class="contact-grid">
+        <div class="paper">
+          <ul class="list" style="padding-left:18px;margin:0">
+            <li><strong>Адрес:</strong> с. Гари, ул. Центральная, 1 (пример — укажите точный)</li>
+            <li><strong>Телефон:</strong> +7 (900) 000-00-00</li>
+            <li><strong>Email:</strong> <a href="mailto:parish@example.org">parish@example.org</a></li>
+            <li><strong>Соцсети:</strong> <a href="#">ВКонтакте</a> · <a href="#">Telegram</a></li>
+          </ul>
+          <p>Просим заранее уточнять расписание по телефону/в мессенджере в праздничные дни.</p>
+        </div>
+        <div class="paper">
+          <div class="map" role="img" aria-label="Схема проезда">
+            <div class="pin" aria-hidden="true"></div>
+            <span class="small" style="background:var(--paper);border:1px solid color-mix(in oklab, var(--ink) 8%, transparent);padding:6px 10px;border-radius:10px">Здесь будет карта — вставьте iframe с OSM/Яндекс.Картами</span>
+          </div>
+          <p class="small" style="margin-top:10px;color:var(--muted)">
+            Пример вставки карты: 
+            <code>&lt;iframe src="https://yandex.ru/map-widget/v1/?um=constructor:ID" width="100%" height="320" frameborder="0"&gt;&lt;/iframe&gt;</code>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot">
+      <div class="small">© <span id="year"></span> Приход храма пророка Илии, село Гари</div>
+      <div class="small">Сделано с заботой • Обратная связь: <a href="#contacts">написать</a></div>
+    </div>
+  </footer>
+
+  <!-- Donation modal -->
+  <dialog id="donateModal" aria-labelledby="donateTitle">
+    <div class="modal-head" id="donateTitle">Реквизиты для пожертвований</div>
+    <div class="modal-body">
+      <p>Вы можете поддержать приход посильным пожертвованием.</p>
+      <ul class="list" style="padding-left:18px;margin:0">
+        <li><strong>Получатель:</strong> Местная религиозная организация «Храм пророка Илии»</li>
+        <li><strong>ИНН/КПП:</strong> укажите</li>
+        <li><strong>Р/с:</strong> укажите</li>
+        <li><strong>Банк:</strong> укажите</li>
+        <li><strong>Назначение платежа:</strong> «Пожертвование на уставную деятельность»</li>
+      </ul>
+      <p class="small">Для онлайн-перевода добавьте кнопку на ваш платёжный сервис.</p>
+      <p class="small">QR: вставьте изображение QR-кода сюда.</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="copyRequisites">Скопировать реквизиты</button>
+      <button class="btn" id="closeDonate">Закрыть</button>
+    </div>
+  </dialog>
+
+  <script>
+    // ===== Offcanvas Mobile Menu =====
+    const menuBtn = document.getElementById('menuToggle');
+    const off = document.getElementById('offcanvas');
+    const offClose = document.getElementById('offClose');
+
+    function toggleOff(open) {
+      const willOpen = open ?? !off.classList.contains('open');
+      off.classList.toggle('open', willOpen);
+      off.setAttribute('aria-hidden', String(!willOpen));
+      menuBtn.setAttribute('aria-expanded', String(willOpen));
+      document.body.style.overflow = willOpen ? 'hidden' : '';
+    }
+    menuBtn?.addEventListener('click', ()=> toggleOff());
+    offClose?.addEventListener('click', ()=> toggleOff(false));
+    off.addEventListener('click', (e)=>{ if(e.target === off) toggleOff(false); });
+    // close on nav click
+    off.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=> toggleOff(false)));
+
+    // ===== Smooth scroll =====
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      })
+    });
+
+    // ===== Dynamic schedule (10 days demo) + data-th for mobile cards =====
+    const services = [
+      {weekday: 0, time: "09:00", title: "Божественная Литургия", note: "Исповедь с 8:30"},
+      {weekday: 6, time: "17:00", title: "Всенощное бдение", note: ""},
+      {weekday: 3, time: "18:00", title: "Молебен пророку Илии", note: "по соглашению"}
+    ];
+    function fillSchedule(){
+      const tbody = document.getElementById('scheduleBody');
+      if(!tbody) return;
+      const fmt = (d)=> d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'});
+      const week = ["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"];
+      const today = new Date();
+      tbody.innerHTML = "";
+      for(let i=0;i<10;i++){
+        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate()+i);
+        const day = d.getDay();
+        const dayServices = services.filter(s=>s.weekday===day);
+        if(dayServices.length===0) continue;
+        for(const s of dayServices){
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td data-th="Дата">${fmt(d)}</td>
+            <td data-th="День">${week[day]}</td>
+            <td data-th="Служба">${s.title}</td>
+            <td data-th="Время">${s.time}</td>
+            <td data-th="Примечание">${s.note || "-"}</td>`;
+          tbody.appendChild(tr);
+        }
+      }
+      if(!tbody.children.length){
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td data-th="Сообщение" colspan="5">В ближайшие дни службы не запланированы. Уточняйте по телефону прихода.</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+    fillSchedule();
+
+    // ===== Donation modal =====
+    const donateBtn = document.getElementById('donateBtn');
+    const donateModal = document.getElementById('donateModal');
+    const closeDonate = document.getElementById('closeDonate');
+    const copyRequisites = document.getElementById('copyRequisites');
+    donateBtn?.addEventListener('click',()=> donateModal.showModal());
+    closeDonate?.addEventListener('click',()=> donateModal.close());
+    copyRequisites?.addEventListener('click', ()=>{
+      const text = `Получатель: МРО «Храм пророка Илии»
+ИНН/КПП: ______
+Р/с: ______
+Банк: ______
+Назначение: Пожертвование на уставную деятельность`;
+      navigator.clipboard.writeText(text).then(()=>{
+        copyRequisites.textContent = 'Скопировано ✓';
+        setTimeout(()=> copyRequisites.textContent='Скопировать реквизиты', 1400);
+      });
+    });
+
+    // ===== Footer year =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
